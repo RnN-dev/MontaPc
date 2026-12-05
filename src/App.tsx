@@ -593,7 +593,7 @@ function App() {
   return <div className="app">
     <header className="topbar" inert={expanded}>
       <div className="topbar-inner">
-        <a className="brand" href={window.location.pathname} aria-label="MontaPC, página inicial"><span className="brand-mark"><Cpu size={22}/></span><span>Monta<span className="brand-accent">PC</span><small>SIMULADOR</small></span></a>
+        <a className="brand" href={window.location.pathname} aria-label="MontaPC, página inicial"><img className="brand-mark" src={`${import.meta.env.BASE_URL}favicon.png?v=2`} alt="" width={42} height={42}/><span>Monta<span className="brand-accent">PC</span><small>SIMULADOR</small></span></a>
         <nav aria-label="Menu principal">
           <button className="nav-btn current" aria-current="page" onClick={() => setMode(undefined)}><CircuitBoard size={17}/> Bancada</button>
           <button className="nav-btn" onClick={() => setMode('challenges')}><Target size={17}/> Desafios</button>

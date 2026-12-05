@@ -126,29 +126,29 @@ dialog[open]::backdrop { animation:backdrop-open 160ms ease both; }
 
 /* Interactive states on navigation, inventory, hardware, and dialogs. */
 @media (hover: hover) {
-  .brand:hover .brand-mark { box-shadow:0 0 13px #d2f77b40; }
-  .brand:hover .brand-accent { color:#e8ffb5; }
+  .brand:hover .brand-mark { box-shadow:0 0 13px #F9DF8E3b; }
+  .brand:hover .brand-accent { color:var(--accent); }
   .nav-btn:hover:not(.current) { color:var(--ink); background:var(--surface-up); }
   .nav-btn:hover svg { transform:translateY(-2px); }
   .help-button:hover svg { transform:rotate(10deg); color:var(--accent); }
   .undo-btn:hover:not(:disabled) svg { transform:translateX(-3px); }
   .reset-btn:hover svg { transform:rotate(-30deg); }
-  .power-btn:hover:not(:disabled) { box-shadow:0 0 18px #d2f77b4a; }
+  .power-btn:hover:not(:disabled) { box-shadow:0 0 18px #F9DF8E4a; }
   .power-btn:hover:not(:disabled) svg { transform:scale(1.15); }
-  .slot-nav:hover:not(.active) { background:#242e31; border-color:var(--edge); }
+  .slot-nav:hover:not(.active) { background:var(--surface-up); border-color:var(--edge); }
   .slot-nav:hover .slot-icon { color:var(--accent); transform:translateX(2px); }
   .slot-nav:hover .installed-check { transform:rotate(-9deg); }
-  .part-choice:hover { transform:translateX(2px); border-color:#79945c; }
+  .part-choice:hover { transform:translateX(2px); border-color:var(--accent-edge); }
   .part-choice:hover strong { color:var(--accent); }
-  .part-choice:hover .part-action { background:var(--accent); color:#141d12; }
+  .part-choice:hover .part-action { background:var(--accent); color:var(--surface); }
   .part-choice:hover .part-action svg { transform:rotate(10deg); }
   .remove-btn:hover { color:#ffe0d7; text-decoration:underline; text-underline-offset:3px; }
-  .case-select:hover select { border-color:#8a9c7b; }
+  .case-select:hover select { border-color:var(--blue-edge); }
   .case-select:hover svg { transform:translateY(2px); }
-  .view-switch button:hover:not(.on) { color:var(--ink); background:#263438; }
+  .view-switch button:hover:not(.on) { color:var(--ink); background:var(--blue-wash); }
   .view-switch button:hover svg { transform:rotate(-8deg); }
   .expand-btn:hover svg { transform:scale(1.16); color:var(--accent); }
-  .slot:hover { background:#324c3c; border-color:#d4edb4; z-index:5; }
+  .slot:hover { background:#42536d; border-color:var(--accent); z-index:5; }
   .slot:hover .slot-caption { transform:translateY(-2px); }
   .slot-cpu:hover .component-art { opacity:.76; }
   .inspect-btn:hover { text-decoration:underline; text-underline-offset:4px; }
@@ -160,11 +160,11 @@ dialog[open]::backdrop { animation:backdrop-open 160ms ease both; }
   .checks button:hover i { background:var(--accent); }
   .wiring-btn:hover svg:last-child { transform:translateX(5px); }
   .footer .text-btn:hover { color:var(--accent); }
-  .mission-card:hover { background:#252f27; border-color:#738e59; }
+  .mission-card:hover { background:var(--accent-dark); border-color:var(--accent-edge); }
   .mission-card:hover > svg:last-child { transform:translateX(4px); }
-  .share-actions button:hover { border-color:#849b7a; color:var(--accent); }
+  .share-actions button:hover { border-color:var(--blue-edge); color:var(--accent); }
   .preset-list button:hover svg { transform:translateY(-2px) rotate(-7deg); }
-  .saved-row:hover { background:#1b2528; }
+  .saved-row:hover { background:var(--surface-up); }
   .saved-row .icon-btn:hover { color:var(--error); border-color:#8a534d; }
   .dialog-heading .icon-btn:hover svg { transform:rotate(15deg); }
 }

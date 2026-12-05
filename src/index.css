@@ -7,22 +7,30 @@
 
 :root {
   font-family: 'Barlow', 'Segoe UI', sans-serif;
-  color: #e9eeec;
-  background: #101416;
+  color: var(--ink);
+  background: var(--bg);
   font-synthesis: none;
   color-scheme: dark;
-  --bg: #101416;
-  --surface: #151b1e;
-  --surface-up: #1b2226;
-  --edge: #303b40;
-  --muted: #a2b0b3;
-  --muted-up: #c6d0d0;
-  --ink: #e9eeec;
-  --accent: #d2f77b;
-  --accent-dark: #1b2814;
-  --good: #a5e4a8;
-  --warning: #ffd797;
-  --error: #ffaaa2;
+  --bg: #2c2024;
+  --surface: #39282C;
+  --surface-up: #463439;
+  --surface-inset: #302327;
+  --edge: #674e56;
+  --muted: #c6b4bb;
+  --muted-up: #e2cfd3;
+  --ink: #fff4e9;
+  --accent: #F9DF8E;
+  --accent-dark: #4e3c32;
+  --accent-edge: #9a805c;
+  --blue: #9CB7D3;
+  --blue-wash: #333542;
+  --blue-edge: #687a90;
+  --good: var(--blue);
+  --warning: var(--accent);
+  --error: #ffada9;
+  --metal-deep: #202733;
+  --metal: #3d4a5c;
+  --metal-edge: #7e8da2;
   --mono: 'IBM Plex Mono', monospace;
   --ease: cubic-bezier(.2,.75,.25,1);
 }
@@ -37,5 +45,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 button:disabled { opacity: .53; }
 h1, h2, h3, p { margin: 0; }
 svg { flex: none; }
-::selection { background: var(--accent); color: #131b0d; }
+::selection { background: var(--accent); color: var(--surface); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
