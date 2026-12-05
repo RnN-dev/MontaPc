@@ -1,0 +1,186 @@
+/* Entrance and interaction motion. Assembly and diagnostic animations describe events. */
+.topbar { animation:header-drop 350ms var(--ease) both; }
+.brand-mark { animation:brand-seat 430ms 60ms var(--ease) both; }
+.nav-btn.current::after { animation:nav-trace 360ms 100ms var(--ease) both; }
+.toolbar h1 { animation:title-rise 380ms 40ms var(--ease) both; }
+.toolbar p { animation:subtitle-reveal 390ms 95ms var(--ease) both; }
+.toolbar-actions { animation:actions-arrive 350ms 110ms var(--ease) both; }
+.inventory { animation:inventory-arrive 360ms 80ms var(--ease) both; }
+.workbench:not(.bench-expanded) { animation:workbench-arrive 500ms 75ms var(--ease) both; }
+.summary { animation:summary-arrive 340ms 155ms var(--ease) both; }
+.diagnostics { animation:diagnostics-arrive 390ms 190ms var(--ease) both; }
+.footer { animation:footer-reveal 410ms 235ms var(--ease) both; }
+.counter { animation:inventory-count 420ms 260ms var(--ease) both; }
+.chassis-wrap { animation:chassis-arrive 520ms 130ms var(--ease) both; }
+.case-coordinate { animation:coordinate-reveal 440ms 350ms var(--ease) both; }
+.choice-0 { animation:option-enter 190ms var(--ease) both; }
+.choice-1 { animation:option-follow 230ms 25ms var(--ease) both; }
+.choice-2 { animation:option-last 260ms 45ms var(--ease) both; }
+.art-board { animation:install-board 350ms var(--ease) both; }
+.art-cpu { animation:install-cpu 300ms var(--ease) both; }
+.art-cooler { animation:install-cooler 400ms var(--ease) both; }
+.art-memory { animation:install-memory 330ms var(--ease) both; }
+.art-gpu { animation:install-gpu 350ms var(--ease) both; }
+.art-storage { animation:install-storage 350ms var(--ease) both; }
+.art-psu { animation:install-psu 330ms var(--ease) both; }
+.is-running .fan-rear .fan-rotor { animation:rear-fan 2.2s linear infinite; }
+.is-running .fan-front .fan-rotor { animation:front-fan 1.9s linear infinite; }
+.is-running .fan-front-aux .fan-rotor { animation:aux-fan 2.7s linear infinite; }
+.is-running :is(.fan-cooler,.fan-card,.fan-psu) .fan-rotor { animation:component-fan 1.15s linear infinite; }
+.is-running .fan-lit { opacity:.86; animation:fan-light-on 720ms var(--ease) both; }
+.is-running .case-led { opacity:1; animation:case-led 2.7s ease-in-out infinite; }
+.is-checking .case-scan { animation:boot-scan 820ms linear both; }
+.is-fault .case-led { animation:fault-led 420ms ease 2; }
+.failed .diag-state { animation:fault-alert 380ms ease both; }
+.status-checking i { animation:status-probe 440ms ease-in-out infinite alternate; }
+.status-boot i, .status-post i { animation:status-ok 430ms var(--ease); }
+.wire-guide { animation:wiring-drawer 210ms var(--ease) both; }
+.cable-port[aria-pressed=true] { animation:plug-lock 270ms var(--ease) both; }
+.cable-done > svg, .check-passed svg { animation:tick-in 330ms var(--ease) both; }
+.money-line strong { animation:cost-update 220ms var(--ease); }
+.bar i { animation:gauge-fill 430ms var(--ease) both; }
+.inspect-details { animation:specs-open 200ms var(--ease) both; }
+dialog[open] { animation:dialog-open 235ms var(--ease) both; }
+dialog[open]::backdrop { animation:backdrop-open 160ms ease both; }
+.mission-banner { animation:mission-enter 270ms var(--ease) both; }
+.mission-success > svg { animation:mission-win 560ms var(--ease) both; }
+.toast-info { animation:toast-note 230ms var(--ease) both; }
+.toast-success { animation:toast-ok 320ms var(--ease) both; }
+.toast-error { animation:toast-error 290ms var(--ease) both; }
+.bench-expanded { animation:bench-enlarge 220ms var(--ease) both; }
+.drop-ready .slot-caption { animation:drop-cue 690ms ease-in-out infinite alternate; }
+.viewport[data-visible=false] :is(.fan-rotor, .case-led, .status-checking i) { animation-play-state:paused; }
+.camera-track { transition:transform 440ms cubic-bezier(.23,.77,.22,1); }
+.camera-label { animation:camera-caption 250ms var(--ease) both; }
+.physical-point span::before { transition:transform 270ms var(--ease); }
+.camera-window[data-camera-action=install] [data-camera-focal=true] .component-art { animation-delay:170ms; }
+.camera-window[data-camera-action=install][data-camera-target=board] .board-surface { animation:seat-motherboard 730ms 65ms var(--ease) both; }
+.camera-window[data-camera-action=install][data-camera-target=board] .slot:not(.slot-board,.slot-psu,.slot-bay) { animation:reveal-board-sockets 225ms 540ms var(--ease) both; }
+.camera-window[data-camera-action=remove] [data-camera-focal=true] .component-art,
+.board-exit { animation:lift-component 420ms 120ms var(--ease) both; }
+.camera-window[data-camera-action=connect] .cable-port[data-camera-focal=true] { animation:seat-connector 520ms var(--ease) both; }
+.camera-window[data-camera-action=adjust] .physical-point[data-camera-focal=true] span { animation:seat-fastener 300ms var(--ease) both; }
+
+@keyframes seat-motherboard {
+  0% { opacity:0; transform:translate(8%,-12%) rotate(-9deg) scale(.78); }
+  35% { opacity:1; }
+  80% { transform:translateY(2px) rotate(1deg) scale(1.018); }
+  100% { transform:none; }
+}
+@keyframes reveal-board-sockets { from { opacity:0; transform:scale(.94); } }
+@keyframes lift-component { to { opacity:0; transform:translate(9%,-15%) rotate(-5deg) scale(.89); } }
+@keyframes seat-connector { 0%, 30% { opacity:0; transform:translate(-6px,-3px) scale(.7); } 85% { transform:scale(1.17); } }
+@keyframes seat-fastener { 45% { transform:scale(1.22); } }
+@keyframes camera-caption { from { opacity:0; transform:translateY(4px); } }
+
+@keyframes header-drop { from { opacity:0; transform:translateY(-8px); } }
+@keyframes brand-seat { from { opacity:0; transform:rotate(-12deg) scale(.82); } 75% { transform:rotate(2deg) scale(1.02); } }
+@keyframes nav-trace { from { transform:scaleX(.14); opacity:.1; } }
+@keyframes title-rise { from { opacity:0; transform:translateY(10px); } }
+@keyframes subtitle-reveal { from { opacity:0; transform:translateX(-9px); } }
+@keyframes actions-arrive { from { opacity:0; transform:translateX(9px); } }
+@keyframes inventory-arrive { from { opacity:0; transform:translateX(-12px); } }
+@keyframes workbench-arrive { from { opacity:0; transform:scale(.985); } }
+@keyframes summary-arrive { from { opacity:0; transform:translateX(12px); } }
+@keyframes diagnostics-arrive { from { opacity:0; transform:translate(9px,8px); } }
+@keyframes footer-reveal { from { opacity:0; transform:translateY(5px); } }
+@keyframes inventory-count { from { opacity:0; transform:scale(.8); } 70% { transform:scale(1.09); } }
+@keyframes chassis-arrive { from { opacity:0; transform:translateY(10px) scale(.96); } }
+@keyframes coordinate-reveal { from { opacity:0; transform:translateX(7px) scaleX(.92); } }
+@keyframes option-enter { from { opacity:0; transform:translateY(4px); } }
+@keyframes option-follow { from { opacity:0; transform:translate(4px,5px); } }
+@keyframes option-last { from { opacity:0; transform:translateX(6px) scale(.985); } }
+@keyframes install-board { from { opacity:0; transform:scale(.84); } 80% { transform:scale(1.02); } }
+@keyframes install-cpu { from { opacity:0; transform:translateY(-9px) scale(1.12); } 70% { transform:translateY(1px) scale(.95); } }
+@keyframes install-cooler { from { opacity:0; transform:translateY(-7px) rotate(-9deg); } 76% { transform:rotate(3deg); } }
+@keyframes install-memory { from { opacity:0; transform:translateY(-10%) scaleY(1.22); } 75% { transform:translateY(3%) scaleY(.94); } }
+@keyframes install-gpu { from { opacity:0; transform:translateX(8%) skewX(6deg); } 75% { transform:translateX(-1%); } }
+@keyframes install-storage { from { opacity:0; transform:perspective(150px) rotateX(42deg) translateX(7px); } }
+@keyframes install-psu { from { opacity:0; transform:translate(-10%,10%); } 80% { transform:translateX(1%); } }
+@keyframes rear-fan { to { transform:rotate(360deg); } }
+@keyframes front-fan { to { transform:rotate(-360deg); } }
+@keyframes aux-fan { from { transform:rotate(36deg); } to { transform:rotate(396deg); } }
+@keyframes component-fan { from { transform:rotate(-18deg); } to { transform:rotate(342deg); } }
+@keyframes fan-light-on { 0% { opacity:0; } 38% { opacity:.75; } 51% { opacity:.48; } 100% { opacity:.86; } }
+@keyframes case-led { 50% { opacity:.55; transform:scale(.82); } }
+@keyframes boot-scan { 0% { opacity:0; transform:translateY(0); } 14%, 81% { opacity:.8; } 100% { opacity:0; transform:translateY(625%); } }
+@keyframes fault-led { 50% { opacity:.95; transform:scale(1.34); background:#ff776b; } }
+@keyframes fault-alert { 24%, 70% { transform:translateX(3px); } 48% { transform:translateX(-3px); } }
+@keyframes status-probe { from { opacity:.3; transform:scale(.7); } }
+@keyframes status-ok { 50% { transform:scale(1.7); } }
+@keyframes wiring-drawer { from { opacity:0; transform:translateY(-7px); } }
+@keyframes plug-lock { from { opacity:0; transform:translateX(8px) rotate(22deg); } }
+@keyframes tick-in { from { opacity:0; transform:scale(.55) rotate(-14deg); } 65% { transform:scale(1.13); } }
+@keyframes cost-update { from { opacity:.5; transform:translateY(4px); } }
+@keyframes gauge-fill { from { opacity:.65; transform:scaleX(.12); } }
+@keyframes specs-open { from { opacity:0; transform:translateY(-4px) scaleY(.94); } }
+@keyframes dialog-open { from { opacity:0; transform:translateY(9px) scale(.975); } }
+@keyframes backdrop-open { from { opacity:0; } }
+@keyframes mission-enter { from { opacity:0; transform:translateX(-8px) scaleX(.985); } }
+@keyframes mission-win { from { opacity:.5; transform:rotate(-28deg) scale(.74); } 52% { transform:rotate(11deg) scale(1.24); } }
+@keyframes toast-note { from { opacity:0; transform:translateY(9px) scale(.985); } }
+@keyframes toast-ok { from { opacity:0; transform:translateY(13px) scale(.94); } 73% { transform:translateY(-2px); } }
+@keyframes toast-error { from { opacity:0; transform:translateX(16px); } 68% { transform:translateX(-2px); } }
+@keyframes bench-enlarge { from { opacity:.3; transform:scale(.97); } }
+@keyframes drop-cue { from { opacity:.64; transform:scale(.94); } }
+
+/* Interactive states on navigation, inventory, hardware, and dialogs. */
+@media (hover: hover) {
+  .brand:hover .brand-mark { box-shadow:0 0 13px #d2f77b40; }
+  .brand:hover .brand-accent { color:#e8ffb5; }
+  .nav-btn:hover:not(.current) { color:var(--ink); background:var(--surface-up); }
+  .nav-btn:hover svg { transform:translateY(-2px); }
+  .help-button:hover svg { transform:rotate(10deg); color:var(--accent); }
+  .undo-btn:hover:not(:disabled) svg { transform:translateX(-3px); }
+  .reset-btn:hover svg { transform:rotate(-30deg); }
+  .power-btn:hover:not(:disabled) { box-shadow:0 0 18px #d2f77b4a; }
+  .power-btn:hover:not(:disabled) svg { transform:scale(1.15); }
+  .slot-nav:hover:not(.active) { background:#242e31; border-color:var(--edge); }
+  .slot-nav:hover .slot-icon { color:var(--accent); transform:translateX(2px); }
+  .slot-nav:hover .slot-chevron { opacity:1; transform:translateX(2px); }
+  .slot-nav:hover .installed-check { transform:rotate(-9deg); }
+  .part-choice:hover { transform:translateX(2px); border-color:#79945c; }
+  .part-choice:hover strong { color:var(--accent); }
+  .part-choice:hover .part-action { background:var(--accent); color:#141d12; }
+  .part-choice:hover .part-action svg { transform:rotate(10deg); }
+  .remove-btn:hover { color:#ffe0d7; text-decoration:underline; text-underline-offset:3px; }
+  .case-select:hover select { border-color:#8a9c7b; }
+  .case-select:hover svg { transform:translateY(2px); }
+  .view-switch button:hover:not(.on) { color:var(--ink); background:#263438; }
+  .view-switch button:hover svg { transform:rotate(-8deg); }
+  .expand-btn:hover svg { transform:scale(1.16); color:var(--accent); }
+  .slot:hover { background:#324c3c; border-color:#d4edb4; z-index:5; }
+  .slot:hover .slot-caption { transform:translateY(-2px); }
+  .slot-cpu:hover .component-art { opacity:.76; }
+  .inspect-btn:hover { text-decoration:underline; text-underline-offset:4px; }
+  .inspect-btn:hover svg { transform:translateY(2px); }
+  .wire-menu button:hover { border-color:var(--accent); }
+  .wire-menu button:hover svg { transform:translateY(-1px); color:var(--accent); }
+  .checks button:hover { color:var(--ink); }
+  .checks button:hover > svg { transform:translateX(3px); }
+  .checks button:hover i { background:var(--accent); }
+  .wiring-btn:hover svg:last-child { transform:translateX(5px); }
+  .footer .text-btn:hover { color:var(--accent); }
+  .mission-card:hover { background:#252f27; border-color:#738e59; }
+  .mission-card:hover > svg:last-child { transform:translateX(4px); }
+  .share-actions button:hover { border-color:#849b7a; color:var(--accent); }
+  .preset-list button:hover svg { transform:translateY(-2px) rotate(-7deg); }
+  .saved-row:hover { background:#1b2528; }
+  .saved-row .icon-btn:hover { color:var(--error); border-color:#8a534d; }
+  .dialog-heading .icon-btn:hover svg { transform:rotate(15deg); }
+}
+.slot:active, .primary:active:not(:disabled), .part-choice:active { transform:scale(.975); }
+.part-choice:has(:focus-visible), .slot-nav:focus-visible { border-color:var(--accent); }
+.save-form input:focus { border-color:var(--accent); }
+.inspect-btn[aria-expanded=true] svg { transform:rotate(180deg); }
+.drop-ready { border-style:solid; }
+:is(button, .brand-mark, select, .part-action, .slot-caption, .component-art) {
+  transition:transform 150ms var(--ease), opacity 150ms ease, color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+:is(button, .case-select, .brand) svg { transition:transform 160ms var(--ease), opacity 140ms ease, color 140ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+  .camera-track { transform:none; }
+  .board-exit, .camera-window[data-camera-action=remove] [data-camera-focal=true] .component-art { display:none; }
+}
