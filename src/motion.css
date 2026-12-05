@@ -137,7 +137,6 @@ dialog[open]::backdrop { animation:backdrop-open 160ms ease both; }
   .power-btn:hover:not(:disabled) svg { transform:scale(1.15); }
   .slot-nav:hover:not(.active) { background:#242e31; border-color:var(--edge); }
   .slot-nav:hover .slot-icon { color:var(--accent); transform:translateX(2px); }
-  .slot-nav:hover .slot-chevron { opacity:1; transform:translateX(2px); }
   .slot-nav:hover .installed-check { transform:rotate(-9deg); }
   .part-choice:hover { transform:translateX(2px); border-color:#79945c; }
   .part-choice:hover strong { color:var(--accent); }

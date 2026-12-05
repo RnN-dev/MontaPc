@@ -363,7 +363,7 @@ function App() {
 
   function focusCamera(target: CameraTarget, action: CameraShot['action'], label: string, removed?: string) {
     setShot({ target, action, label, removed, id:++shotId.current })
-    if ((action === 'install' || action === 'remove') && window.matchMedia('(max-width: 585px)').matches) {
+    if ((action === 'install' || action === 'remove') && window.matchMedia('(max-width: 690px)').matches) {
       viewport.current?.scrollIntoView({ block:'nearest', behavior:'instant' })
     }
   }
@@ -400,7 +400,7 @@ function App() {
   function selectFromChassis(slot: Slot, target?: CameraTarget) {
     select(slot, target)
     setView('parts')
-    if (!expanded && window.matchMedia('(max-width: 585px)').matches) {
+    if (!expanded && window.matchMedia('(max-width: 690px)').matches) {
       const needsStep = slot === 'cpu' && !assembly.socketOpen ||
         slot === 'memory' && !assembly.ramOpen || slot === 'cooler' && (!assembly.paste || assembly.socketOpen)
       const target = needsStep ? bench.current : inventory.current
@@ -614,11 +614,11 @@ function App() {
       {challenge && <div className={`mission-banner ${missionPassed ? 'mission-success' : ''}`} inert={expanded}><Target size={19}/><div><strong>{missionPassed ? 'Desafio concluído' : challenge.name}</strong><span>{challenge.brief}</span></div><button className="icon-btn" aria-label="Sair do desafio" onClick={() => setMission(undefined)}><X size={17}/></button></div>}
       <div className="workspace">
         <aside className="panel inventory" aria-labelledby="inventory-title" inert={expanded} ref={inventory}>
-          <div className="panel-head"><div><h2 id="inventory-title">Componentes</h2><span>CATÁLOGO DA BANCADA</span></div><span className="counter">{complete}<i>/</i>7</span></div>
+          <div className="panel-head"><div><h2 id="inventory-title">Componentes</h2><span>CATÁLOGO DA BANCADA</span></div><span className="counter" aria-label={`${complete} de ${slots.length} componentes instalados`}>{complete}<i>/</i>{slots.length}</span></div>
           <div className="slot-menu" aria-label="Tipos de componente">
             {slots.map(slot => { const Icon = icons[slot]; return <button key={slot} className={`slot-nav nav-${slot} ${active === slot ? 'active' : ''}`} aria-pressed={active === slot} onClick={() => select(slot)}>
               <span className="slot-icon"><Icon size={17}/></span><span>{slotNames[slot]}</span>
-              {build.parts[slot] ? <Check className="installed-check" size={15}/> : <ChevronRight className="slot-chevron" size={15}/>}
+              {build.parts[slot] && <Check className="installed-check" size={15} aria-label="Peça instalada"/>}
             </button> })}
           </div>
           <section className="parts-area" aria-label={`Opções de ${slotNames[active]}`}>
@@ -636,8 +636,13 @@ function App() {
                 onDragEnd={() => setDragging(null)}
                 aria-label={selectedPart?.id === part.id ? `${part.name}, instalado` : `Instalar ${part.name}`}
                 onClick={() => install(active, part.id)}>
-                <div><strong>{part.name}</strong><small>{part.label}</small><b>{part.price ? money.format(part.price) : 'Incluso na caixa'}</b>{conflict && <small className="part-warning">{conflict.label}</small>}</div>
-                <span className="part-action">{selectedPart?.id === part.id ? <Check size={15}/> : <Plus size={15}/>}</span>
+                <strong>{part.name}</strong>
+                <small>{part.label}</small>
+                {conflict && <small className="part-warning">{conflict.label}</small>}
+                <div className="part-card-footer">
+                  <b>{part.price ? money.format(part.price) : 'Incluso na caixa'}</b>
+                  <span className="part-action" aria-hidden="true">{selectedPart?.id === part.id ? <><Check size={16}/> Instalada</> : <><Plus size={16}/> Instalar</>}</span>
+                </div>
               </button>)}
               {!listing.length && <p className="catalog-empty">Nenhuma peça com esses filtros. Ajuste a busca ou troque a categoria.</p>}
             </div>
@@ -651,6 +656,7 @@ function App() {
               {Object.entries(cases).map(([id, model]) => <option key={id} value={id}>{model.name} · {model.format}</option>)}
             </select><ChevronDown size={14}/></label>
           </div>
+          <button className="action-btn catalog-jump" onClick={() => inventory.current?.scrollIntoView({ block:'start' })}><CircuitBoard size={16}/> Ver componentes</button>
           {view === 'parts' && <div className="assembly-controls">
             <p><Wrench size={14}/>{slotGuide[active]}</p>
             {active === 'cooler' && selectedCpu?.stock && <span className="stock-note">Incluído na versão de caixa cadastrada · {partById('cooler', selectedCpu.stock)?.name}</span>}
